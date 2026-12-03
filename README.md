@@ -1,9 +1,13 @@
 # caelestia-hexwall
 
 An animated hexagonal-grid wallpaper for the [Caelestia](https://github.com/caelestia-dots/shell) shell. Caelestia
-itself only supports still images as wallpapers; this adds an optimmized, abstract hexes grid drawn with a code (no video).
+only supports still images as wallpapers; hexwall draws an abstract hex grid in code, with no video.
 
-Made with a tiny shader patched right to your shell.
+```
+brew install manefunction/tap/caelestia-hexwall && hexwall activate
+```
+
+hexwall patches a tiny shader right into your shell.
 
 ![](https://raw.githubusercontent.com/wiki/ManeFunction/caelestia-hexwall/dark.png)
 [> watch animated video (~4.5 Mb)](https://raw.githubusercontent.com/wiki/ManeFunction/caelestia-hexwall/dark.mp4)
@@ -28,21 +32,19 @@ You can change hexes `--size`, vertical `--shift` or pin your favourite random p
 
 ## Installation
 
-**caelestia-hexwall** is available from a few sources.
+Install **caelestia-hexwall** with `brew` if you can: it also keeps it up to date.
 
-1) **Homebrew**
-    - Type `brew tap manefunction/tap` in your Terminal to add my custom tap (app source) to your brew sources,
-      if you haven't already.
-    - Type `brew install caelestia-hexwall` to install the application itself.
-    - Verify the installation with `hexwall --version` (or `-v`).
-    - Type `hexwall activate` to add the wallpaper to your Caelestia shell.
-    - You are perfect, you can tune your wallpaper settings with `hexwall` from any folder in your system.
-2) **Install script (no Homebrew needed)**
+1) **brew (Recommended for Linux users with Homebrew)**
+    - Run `brew tap manefunction/tap && brew trust manefunction/tap` in your terminal to add my tap (app source), if you haven't already.
+    - Run `brew install caelestia-hexwall` to install the app. The package is called `caelestia-hexwall`; the command is `hexwall`.
+    - Verify the installation with `hexwall --version`.
+    - Run `hexwall activate` to add the wallpaper to your Caelestia shell.
+    - That's it: run `hexwall` from any folder to change the wallpaper settings.
+2) **Install script (for users without Homebrew)**
     - Clone the repository or download the source code from GitHub.
-    - Go to the folder with the code in your Terminal.
-    - Run `./install.sh`. It installs the command into `~/.local/bin` and activates the wallpaper in your
-      Caelestia shell.
-    - Run `hexwall --version` (or `-v`) to verify the install.
+    - Go to the folder with the code in your terminal and run `./install.sh`. The script installs the command into
+      `~/.local/bin` and activates the wallpaper in your Caelestia shell.
+    - Verify the installation with `hexwall --version`.
 
 ## Usage
 
@@ -126,7 +128,6 @@ and notifications disappear when it restarts. With `--no-restart` the tool leave
   `activate` again). If you already keep your own copy there, only the wallpaper is added to it.
 - Needs a Caelestia version whose `modules/background/Background.qml` has the `Visualiser` block. If the file
   looks different, `activate` stops and changes nothing.
-- It draws over the still wallpaper, so that image stays underneath and is not changed.
 
 ## How it works
 
@@ -145,11 +146,15 @@ shellcheck bin/hexwall install.sh tests/test.sh shader/build.sh
 shader/build.sh         # after editing the shaders: recompiles share/caelestia-hexwall/*.qsb (needs Qt's qsb)
 ```
 
-## Credits
+## Notes
 
-Built on [Quickshell](https://quickshell.org/) and the Caelestia shell. This is an unofficial add-on and is not
-affiliated with the Caelestia project. Tested on Hyprland with the Fedora build of Caelestia 2.5.0 on Intel
+hexwall is built on [Quickshell](https://quickshell.org/) and the Caelestia shell. It is an unofficial add-on and is
+not affiliated with the Caelestia project. I tested it on Hyprland with the Fedora build of Caelestia 2.5.0 on Intel
 graphics; other setups are untested.
+
+## Author
+
+caelestia-hexwall is made by Ilia Petrov-Komotskii ([Mane Function](https://github.com/ManeFunction)). If you like it, you can [support me on GitHub Sponsors](https://github.com/sponsors/ManeFunction).
 
 ## Repository info
 
